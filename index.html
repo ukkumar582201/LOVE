@@ -1,0 +1,181 @@
+/<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#120a2a" />
+    <title>Happy Birthday Aastha</title>
+    <link rel="preconnect" href="about:blank" />
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+    <canvas id="starsCanvas" aria-hidden="true"></canvas>
+    <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+    <div class="lights" aria-hidden="true">
+      <div class="wire"></div>
+      <div class="bulbs" id="bulbs"></div>
+    </div>
+
+    <div id="balloonField" class="balloon-field" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>Birthday Party</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="soundToggle" class="chip" type="button" aria-pressed="false" title="Toggle sound">
+          🔊 Sound
+        </button>
+        <button id="replayBtn" class="chip" type="button" title="Replay celebration">
+          ↻ Replay
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero" aria-label="Birthday hero">
+        <div class="decor-row" aria-hidden="true">
+          <div class="decor-card">
+            <div class="emoji">🎈</div>
+            <div class="label">Balloons</div>
+          </div>
+          <div class="decor-card">
+            <div class="emoji">🎁</div>
+            <div class="label">Gifts</div>
+          </div>
+          <div class="decor-card">
+            <div class="emoji">🎊</div>
+            <div class="label">Confetti</div>
+          </div>
+          <div class="decor-card">
+            <div class="emoji">✨</div>
+            <div class="label">Magic</div>
+          </div>
+        </div>
+
+        <h1 class="title" id="title" aria-live="polite">
+          <span class="glow">🎉</span>
+          <span class="typing" id="typingText" data-name="Aastha">Happy Birthday Aastha</span>
+          <span class="glow">🎉</span>
+        </h1>
+        <h2></h2>
+
+        <p class="subtitle">
+          Welcome to a real digital birthday party — lights, balloons, fireworks, photos, surprises, and a cake to cut.
+        </p>
+
+        <div class="cta-row">
+          <button id="startBtn" class="btn primary" type="button">
+            Start the Party
+          </button>
+          <button id="surpriseBtn" class="btn" type="button" aria-controls="surprisePanel" aria-expanded="false">
+            Open Surprise 🎁
+          </button>
+        </div>
+
+        <div id="surprisePanel" class="surprise" hidden>
+          <div class="surprise-inner">
+            <div class="sparkle-badge" aria-hidden="true">💖</div>
+            <h2 class="surprise-title">A secret birthday wish…</h2>
+            <p class="surprise-text" id="surpriseText">
+              If I had one wish today 
+               it would be to see you smile again and again.
+               Your love makes my life feel beautiful, and your presence feels like home. 
+               You are the most precious part of my life. 
+               Your smile makes my world brighter every single day. 
+               On your special day, I just want to say this: 
+               Im so lucky to have you  and Ill keep choosing you, always. 
+               Happy Birthday, My Love </p>
+            <div class="teddy-row" aria-hidden="true">
+              <div id="teddyPop" class="teddy" hidden>🧸</div>
+            </div>
+            <div class="surprise-stars" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stage" aria-label="Cake stage">
+        <div class="stage-grid">
+          <div class="stage-left">
+            <div class="note">
+              <div class="note-title">How it works</div>
+              <ul class="note-list">
+                <li>Watch the countdown.</li>
+                <li>Click the cake to cut it.</li>
+                <li>Fireworks + confetti + music begins.</li>
+                <li>Play the balloon pop game.</li>
+              </ul>
+            </div>
+
+          </div>
+
+          <div class="stage-center">
+            <div class="cake-wrap">
+              <div class="cake-hint" id="cakeHint">Click the cake 🎂 to celebrate!</div>
+
+              <button id="cakeButton" class="cake-button" type="button" aria-label="Birthday cake">
+                <div class="cake cake--image" id="cake" role="img" aria-label="Birthday cake">
+                  <div class="candles" aria-hidden="true">
+                    <div class="candle"><div class="flame"></div></div>
+                    <div class="candle"><div class="flame"></div></div>
+                    <div class="candle"><div class="flame"></div></div>
+                    <div class="candle"><div class="flame"></div></div>
+                    <div class="candle"><div class="flame"></div></div>
+                    <div class="candle"><div class="flame"></div></div>
+                  </div>
+                  <div class="cake-top-circles" aria-hidden="true"></div>
+                  <div class="knife" aria-hidden="true"></div>
+                </div>
+              </button>
+
+              <div class="mini-stats" aria-live="polite">
+                <div class="stat">
+                  <div class="stat-k" id="poppedCount">0</div>
+                  <div class="stat-l">Balloons popped</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-k" id="partyState">Ready</div>
+                  <div class="stat-l">Party status</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-right">
+            <div class="gallery-card">
+              <h2 class="section-title">Photo Moments</h2>
+              <div class="gallery" id="gallery" aria-label="Photo slideshow">
+                <div class="slides" id="slides"></div>
+                <div class="dots" id="dots" aria-hidden="true"></div>
+              </div>
+              <p class="hint small">Auto-slides. Tap dots to jump.</p>
+            </div>
+
+            <div class="game-card">
+              <h2 class="section-title">Balloon Pop Game</h2>
+              <p class="hint">Pop balloons for confetti bursts. (Works great on mobile.)</p>
+              <div class="game-row">
+                <button id="spawnMoreBalloons" class="btn tiny" type="button">More balloons</button>
+                <button id="clearBalloons" class="btn tiny" type="button">Clear</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="tagline">Made with ✨ for a magical birthday.</div>
+        <div class="small muted">Tip: You can change the name with <code>?name=YourName</code> in the URL.</div>
+      </div>
+    </footer>
+    </main>
+
+    <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+    <script src="src/game.js" defer></script>
+  </body>
+</html>
